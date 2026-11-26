@@ -33,4 +33,17 @@ class SimulacaoTest {
         assertTrue(bola.getY() >= Simulacao.RAIO, "y abaixo do limite: " + bola.getY());
         assertTrue(bola.getY() <= Simulacao.ALTURA - Simulacao.RAIO, "y acima do limite: " + bola.getY());
     }
+
+    @Test
+    void gravidadeTeste(){
+        Simulacao simulacao = novaSimulacao();
+        Bola bola = simulacao.getBola();
+
+        double alturaMax = bola.getY();
+
+        for(int i = 0; i < 10000; i++){
+            simulacao.passo(0.05);
+            assertTrue(bola.getY() < alturaMax);
+        }
+    }
 }
